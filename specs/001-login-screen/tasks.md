@@ -29,13 +29,13 @@ Basado en plan.md, este es un proyecto Next.js con la siguiente estructura:
 
 **Propósito**: Inicialización del proyecto y estructura básica
 
-- [ ] T001 Verificar estructura del proyecto Next.js existente y crear directorios faltantes (components/shared, components/ui, stores, services, lib)
-- [ ] T002 [P] Instalar dependencias de UI: shadcn/ui (button, input, form, label), lucide-react, framer-motion
-- [ ] T003 [P] Instalar dependencias de formularios: react-hook-form, zod, @hookform/resolvers
-- [ ] T004 [P] Instalar dependencias de estado y HTTP: zustand, axios, sonner
-- [ ] T005 [P] Configurar variables de entorno en .env.local (NEXT_PUBLIC_API_URL)
-- [ ] T006 [P] Configurar TypeScript strict mode en tsconfig.json si no está habilitado
-- [ ] T007 [P] Configurar Tailwind CSS con fuentes Google (Sora para títulos, DM Sans para cuerpo)
+- [x] T001 Verificar estructura del proyecto Next.js existente y crear directorios faltantes (components/shared, components/ui, stores, services, lib)
+- [x] T002 [P] Instalar dependencias de UI: shadcn/ui (button, input, form, label), lucide-react, framer-motion
+- [x] T003 [P] Instalar dependencias de formularios: react-hook-form, zod, @hookform/resolvers
+- [x] T004 [P] Instalar dependencias de estado y HTTP: zustand, axios, sonner
+- [x] T005 [P] Configurar variables de entorno en .env.local (NEXT_PUBLIC_API_URL)
+- [x] T006 [P] Configurar TypeScript strict mode en tsconfig.json si no está habilitado
+- [x] T007 [P] Configurar Tailwind CSS con fuentes Google (Sora para títulos, DM Sans para cuerpo)
 
 ---
 
@@ -45,14 +45,14 @@ Basado en plan.md, este es un proyecto Next.js con la siguiente estructura:
 
 **⚠️ CRÍTICO**: Ningún trabajo de historias de usuario puede comenzar hasta que esta fase esté completa
 
-- [ ] T008 Crear esquema de validación Zod para login en lib/validations.ts (username: 3-50 chars regex, password: 6-100 chars)
-- [ ] T009 Crear Zustand authStore en stores/authStore.ts (accessToken, user, setAccessToken, setUser, logout)
-- [ ] T010 Crear cliente Axios en services/api.ts con configuración base (baseURL, withCredentials, headers)
-- [ ] T011 Implementar request interceptor en services/api.ts para agregar Authorization header con accessToken
-- [ ] T012 Implementar response interceptor en services/api.ts para refresh automático de token en 401
-- [ ] T013 Crear middleware de protección de rutas en middleware.ts (redirigir autenticados de / a /dashboard, no autenticados de /dashboard a /)
-- [ ] T014 [P] Crear componente Logo en components/shared/Logo.tsx (ícono Mic, título VoxIA, tagline)
-- [ ] T015 [P] Crear utilidad cn helper en lib/utils.ts para merge de clases Tailwind (si no existe de shadcn/ui)
+- [x] T008 Crear esquema de validación Zod para login en lib/validations.ts (username: 3-50 chars regex, password: 6-100 chars)
+- [x] T009 Crear Zustand authStore en stores/authStore.ts (accessToken, user, setAccessToken, setUser, logout)
+- [x] T010 Crear cliente Axios en services/api.ts con configuración base (baseURL, withCredentials, headers)
+- [x] T011 Implementar request interceptor en services/api.ts para agregar Authorization header con accessToken
+- [x] T012 Implementar response interceptor en services/api.ts para refresh automático de token en 401
+- [x] T013 Crear middleware de protección de rutas en middleware.ts (redirigir autenticados de / a /dashboard, no autenticados de /dashboard a /)
+- [x] T014 [P] Crear componente Logo en components/shared/Logo.tsx (ícono Mic, título VoxIA, tagline)
+- [x] T015 [P] Crear utilidad cn helper en lib/utils.ts para merge de clases Tailwind (si no existe de shadcn/ui)
 
 **Checkpoint**: Fundación lista - la implementación de historias de usuario puede comenzar en paralelo
 
@@ -66,14 +66,14 @@ Basado en plan.md, este es un proyecto Next.js con la siguiente estructura:
 
 ### Implementación para Historia de Usuario 1
 
-- [ ] T016 [P] [US1] Crear componente LoginForm en components/shared/LoginForm.tsx con estructura básica (form, campos username/password, botón submit)
-- [ ] T017 [P] [US1] Integrar React Hook Form en LoginForm con esquema Zod de validación
-- [ ] T018 [US1] Implementar lógica de submit en LoginForm: llamar POST /api/auth/login con axios
-- [ ] T019 [US1] Implementar manejo de respuesta exitosa en LoginForm: almacenar accessToken y user en Zustand, redirect a /dashboard
-- [ ] T020 [US1] Actualizar app/page.tsx para renderizar LoginForm con Logo y layout centrado (bg-blue-50)
-- [ ] T021 [US1] Crear página placeholder app/dashboard/page.tsx para verificar redirección
-- [ ] T022 [US1] Implementar soporte de submit con tecla Enter en cualquier campo del formulario
-- [ ] T023 [US1] Verificar que middleware redirija usuarios autenticados de / a /dashboard automáticamente
+- [x] T016 [P] [US1] Crear componente LoginForm en components/shared/LoginForm.tsx con estructura básica (form, campos username/password, botón submit)
+- [x] T017 [P] [US1] Integrar React Hook Form en LoginForm con esquema Zod de validación
+- [x] T018 [US1] Implementar lógica de submit en LoginForm: llamar POST /api/auth/login con axios
+- [x] T019 [US1] Implementar manejo de respuesta exitosa en LoginForm: almacenar accessToken y user en Zustand, redirect a /dashboard
+- [x] T020 [US1] Actualizar app/page.tsx para renderizar LoginForm con Logo y layout centrado (bg-blue-50)
+- [x] T021 [US1] Crear página placeholder app/dashboard/page.tsx para verificar redirección
+- [x] T022 [US1] Implementar soporte de submit con tecla Enter en cualquier campo del formulario
+- [x] T023 [US1] Verificar que middleware redirija usuarios autenticados de / a /dashboard automáticamente
 
 **Checkpoint**: En este punto, Historia de Usuario 1 debe ser completamente funcional y testeable independientemente
 
@@ -87,12 +87,12 @@ Basado en plan.md, este es un proyecto Next.js con la siguiente estructura:
 
 ### Implementación para Historia de Usuario 2
 
-- [ ] T024 [US2] Implementar manejo de error 401 en LoginForm: mostrar toast "Usuario o contraseña incorrectos" con Sonner
-- [ ] T025 [US2] Implementar limpieza de campo password después de error 401 en LoginForm
-- [ ] T026 [US2] Implementar retorno de foco automático al campo password después de error en LoginForm
-- [ ] T027 [US2] Asegurar que botón de login regrese a estado activo después de error para permitir reintento
-- [ ] T028 [US2] Implementar manejo de errores de red (500, 503) con toast "No pudimos conectar con el servidor"
-- [ ] T029 [US2] Agregar provider de Sonner (Toaster) en app/layout.tsx para notificaciones globales
+- [x] T024 [US2] Implementar manejo de error 401 en LoginForm: mostrar toast "Usuario o contraseña incorrectos" con Sonner
+- [x] T025 [US2] Implementar limpieza de campo password después de error 401 en LoginForm
+- [x] T026 [US2] Implementar retorno de foco automático al campo password después de error en LoginForm
+- [x] T027 [US2] Asegurar que botón de login regrese a estado activo después de error para permitir reintento
+- [x] T028 [US2] Implementar manejo de errores de red (500, 503) con toast "No pudimos conectar con el servidor"
+- [x] T029 [US2] Agregar provider de Sonner (Toaster) en app/layout.tsx para notificaciones globales
 
 **Checkpoint**: En este punto, Historias de Usuario 1 Y 2 deben funcionar independientemente
 
@@ -106,12 +106,12 @@ Basado en plan.md, este es un proyecto Next.js con la siguiente estructura:
 
 ### Implementación para Historia de Usuario 3
 
-- [ ] T030 [US3] Configurar validación en eventos blur (no onChange) en LoginForm usando React Hook Form
-- [ ] T031 [US3] Implementar mensajes de error inline debajo de campos en LoginForm (username: "Mínimo 3 caracteres", "Usuario inválido")
-- [ ] T032 [US3] Implementar mensajes de error inline para password (password: "Mínimo 6 caracteres")
-- [ ] T033 [US3] Implementar lógica de deshabilitación de botón submit cuando campos vacíos o con errores de validación
-- [ ] T034 [US3] Implementar habilitación de botón submit con retroalimentación visual cuando validación pasa
-- [ ] T035 [US3] Agregar estilos de error a campos inválidos (borde rojo, texto de error en rojo)
+- [x] T030 [US3] Configurar validación en eventos blur (no onChange) en LoginForm usando React Hook Form
+- [x] T031 [US3] Implementar mensajes de error inline debajo de campos en LoginForm (username: "Mínimo 3 caracteres", "Usuario inválido")
+- [x] T032 [US3] Implementar mensajes de error inline para password (password: "Mínimo 6 caracteres")
+- [x] T033 [US3] Implementar lógica de deshabilitación de botón submit cuando campos vacíos o con errores de validación
+- [x] T034 [US3] Implementar habilitación de botón submit con retroalimentación visual cuando validación pasa
+- [x] T035 [US3] Agregar estilos de error a campos inválidos (borde rojo, texto de error en rojo)
 
 **Checkpoint**: En este punto, Historias de Usuario 1, 2 Y 3 deben funcionar independientemente
 
@@ -125,11 +125,11 @@ Basado en plan.md, este es un proyecto Next.js con la siguiente estructura:
 
 ### Implementación para Historia de Usuario 4
 
-- [ ] T036 [P] [US4] Agregar estado showPassword en LoginForm para controlar visibilidad
-- [ ] T037 [US4] Agregar botón de toggle con íconos Eye/EyeOff de lucide-react en campo password
-- [ ] T038 [US4] Implementar lógica de toggle: cambiar type de input entre "password" y "text"
-- [ ] T039 [US4] Agregar etiquetas ARIA apropiadas al botón de toggle (aria-label: "Mostrar contraseña" / "Ocultar contraseña")
-- [ ] T040 [US4] Actualizar ícono dinámicamente según estado (Eye cuando oculto, EyeOff cuando visible)
+- [x] T036 [P] [US4] Agregar estado showPassword en LoginForm para controlar visibilidad
+- [x] T037 [US4] Agregar botón de toggle con íconos Eye/EyeOff de lucide-react en campo password
+- [x] T038 [US4] Implementar lógica de toggle: cambiar type de input entre "password" y "text"
+- [x] T039 [US4] Agregar etiquetas ARIA apropiadas al botón de toggle (aria-label: "Mostrar contraseña" / "Ocultar contraseña")
+- [x] T040 [US4] Actualizar ícono dinámicamente según estado (Eye cuando oculto, EyeOff cuando visible)
 
 **Checkpoint**: En este punto, Historias de Usuario 1, 2, 3 Y 4 deben funcionar independientemente
 
@@ -143,13 +143,13 @@ Basado en plan.md, este es un proyecto Next.js con la siguiente estructura:
 
 ### Implementación para Historia de Usuario 5
 
-- [ ] T041 [P] [US5] Agregar estados isRateLimited y rateLimitCountdown en LoginForm
-- [ ] T042 [US5] Implementar manejo de error 429 en LoginForm: extraer retry_after de respuesta
-- [ ] T043 [US5] Implementar toast de warning "Demasiados intentos. Espera unos minutos" en error 429
-- [ ] T044 [US5] Implementar countdown timer que actualiza cada segundo y muestra en botón de login
-- [ ] T045 [US5] Deshabilitar formulario completo durante período de rate limiting
-- [ ] T046 [US5] Habilitar formulario automáticamente cuando countdown llegue a 0
-- [ ] T047 [US5] Limpiar interval de countdown cuando componente se desmonte (cleanup)
+- [x] T041 [P] [US5] Agregar estados isRateLimited y rateLimitCountdown en LoginForm
+- [x] T042 [US5] Implementar manejo de error 429 en LoginForm: extraer retry_after de respuesta
+- [x] T043 [US5] Implementar toast de warning "Demasiados intentos. Espera unos minutos" en error 429
+- [x] T044 [US5] Implementar countdown timer que actualiza cada segundo y muestra en botón de login
+- [x] T045 [US5] Deshabilitar formulario completo durante período de rate limiting
+- [x] T046 [US5] Habilitar formulario automáticamente cuando countdown llegue a 0
+- [x] T047 [US5] Limpiar interval de countdown cuando componente se desmonte (cleanup)
 
 **Checkpoint**: Todas las historias de usuario deben ser ahora independientemente funcionales
 
@@ -159,13 +159,13 @@ Basado en plan.md, este es un proyecto Next.js con la siguiente estructura:
 
 **Propósito**: Agregar animaciones suaves y mejoras visuales que afectan múltiples historias de usuario
 
-- [ ] T048 [P] Crear componente AnimatedBackground en components/shared/AnimatedBackground.tsx con gradient shift sutil
-- [ ] T049 [P] Agregar animaciones de entrada a LoginForm con Framer Motion (fade + slide up, duration 0.5s)
-- [ ] T050 [P] Agregar animación de hover a botón de submit (scale 1.02, shadow increase)
-- [ ] T051 [P] Agregar animación de salida post-login con Framer Motion (fade out, duration 0.3s)
-- [ ] T052 [P] Implementar respeto a prefers-reduced-motion en todas las animaciones
-- [ ] T053 [P] Agregar estados de loading visual en botón durante submit (spinner, texto "Iniciando sesión...")
-- [ ] T054 [P] Agregar transiciones suaves a estados de focus en campos del formulario
+- [x] T048 [P] Crear componente AnimatedBackground en components/shared/AnimatedBackground.tsx con gradient shift sutil
+- [x] T049 [P] Agregar animaciones de entrada a LoginForm con Framer Motion (fade + slide up, duration 0.5s)
+- [x] T050 [P] Agregar animación de hover a botón de submit (scale 1.02, shadow increase)
+- [x] T051 [P] Agregar animación de salida post-login con Framer Motion (fade out, duration 0.3s)
+- [x] T052 [P] Implementar respeto a prefers-reduced-motion en todas las animaciones
+- [x] T053 [P] Agregar estados de loading visual en botón durante submit (spinner, texto "Iniciando sesión...")
+- [x] T054 [P] Agregar transiciones suaves a estados de focus en campos del formulario
 
 ---
 
@@ -173,12 +173,12 @@ Basado en plan.md, este es un proyecto Next.js con la siguiente estructura:
 
 **Propósito**: Asegurar cumplimiento con WCAG 2.1 AA y accesibilidad completa
 
-- [ ] T055 [P] Verificar y ajustar ratios de contraste de colores (mínimo 4.5:1) en todos los elementos
-- [ ] T056 [P] Agregar etiquetas ARIA apropiadas a todos los campos del formulario
-- [ ] T057 [P] Verificar orden de tabulación correcto (username → password → toggle → submit)
-- [ ] T058 [P] Agregar estados de focus visibles a todos los elementos interactivos
-- [ ] T059 [P] Verificar que lectores de pantalla anuncien errores de validación correctamente
-- [ ] T060 [P] Agregar role="alert" a mensajes de error para anuncio inmediato
+- [x] T055 [P] Verificar y ajustar ratios de contraste de colores (mínimo 4.5:1) en todos los elementos
+- [x] T056 [P] Agregar etiquetas ARIA apropiadas a todos los campos del formulario
+- [x] T057 [P] Verificar orden de tabulación correcto (username → password → toggle → submit)
+- [x] T058 [P] Agregar estados de focus visibles a todos los elementos interactivos
+- [x] T059 [P] Verificar que lectores de pantalla anuncien errores de validación correctamente
+- [x] T060 [P] Agregar role="alert" a mensajes de error para anuncio inmediato
 
 ---
 
@@ -186,12 +186,12 @@ Basado en plan.md, este es un proyecto Next.js con la siguiente estructura:
 
 **Propósito**: Completar documentación y configuración del proyecto
 
-- [ ] T061 [P] Agregar comentarios en español a funciones complejas (interceptor Axios, authStore, validaciones)
-- [ ] T062 [P] Crear archivo README.md en specs/001-login-screen/ con instrucciones de desarrollo
-- [ ] T063 [P] Verificar que todas las variables de entorno estén documentadas en .env.example
-- [ ] T064 [P] Ejecutar validación de quickstart.md para verificar que todas las instrucciones funcionen
-- [ ] T065 [P] Limpiar código: remover console.logs, comentarios innecesarios, imports no utilizados
-- [ ] T066 [P] Ejecutar linter (npm run lint) y corregir todos los warnings
+- [x] T061 [P] Agregar comentarios en español a funciones complejas (interceptor Axios, authStore, validaciones)
+- [x] T062 [P] Crear archivo README.md en specs/001-login-screen/ con instrucciones de desarrollo
+- [x] T063 [P] Verificar que todas las variables de entorno estén documentadas en .env.example
+- [x] T064 [P] Ejecutar validación de quickstart.md para verificar que todas las instrucciones funcionen
+- [x] T065 [P] Limpiar código: remover console.logs, comentarios innecesarios, imports no utilizados
+- [x] T066 [P] Ejecutar linter (npm run lint) y corregir todos los warnings
 
 ---
 
