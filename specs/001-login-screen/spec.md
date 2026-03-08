@@ -5,6 +5,49 @@
 **Estado**: Borrador  
 **Entrada**: Descripción del usuario: "creemos una pantalla inicial de login, tomando como referencia los siguientes documentos: docs/requirements/interface/login/CU-01-VoxIA-Especificacion.md y login.png"
 
+## Diseño Visual
+
+Referencia: `docs/requirements/interface/login/login.png`
+
+### Layout General
+
+- **Fondo**: gradiente azul claro (`from-blue-50 via-blue-100 to-indigo-50`), animado sutilmente con Framer Motion
+- **Tarjeta**: blanca, centrada en pantalla, esquinas redondeadas (`rounded-2xl`), sombra ligera (`shadow-sm`), padding interno `p-8`, ancho máximo `max-w-md`
+
+### Contenido de la tarjeta (de arriba a abajo)
+
+1. **Logo** (centrado):
+   - Ícono de micrófono en cuadrado redondeado (`rounded-2xl`) azul (`bg-blue-600`)
+   - Título "VoxIA" en negrita, centrado
+   - Tagline "Transcripción inteligente de reuniones" en gris claro, centrado
+
+2. **Campo nombre de usuario**:
+   - Label: "Ingresa tu nombre de usuario"
+   - Input con placeholder `usuario@ejemplo.com`
+   - Borde rojo + mensaje de error inline si falla validación
+
+3. **Campo contraseña**:
+   - Label: "Contraseña"
+   - Input tipo password con botón de alternancia de visibilidad (ícono Eye/EyeOff)
+   - Borde rojo + mensaje de error inline si falla validación
+
+4. **Botón "Iniciar sesión"**:
+   - Ancho completo (`w-full`)
+   - Color primario azul (clase `Button` de shadcn/ui)
+   - Estado de carga con spinner (`Loader2`) y texto "Iniciando sesión..."
+   - Estado de rate limit con countdown "Espera Xs"
+
+5. **Nota al pie** (centrada, texto pequeño gris):
+   - "El acceso está restringido. Contacta al administrador para obtener tus credenciales."
+
+### Animaciones
+
+- Entrada de la tarjeta: `opacity: 0 → 1`, `y: 20 → 0`, duración 500ms `easeOut`
+- Salida post-login: `opacity: 1 → 0`, `scale: 1 → 0.95`, duración 300ms
+- Respeta `prefers-reduced-motion`: sin animaciones si el usuario lo prefiere
+
+---
+
 ## Escenarios de Usuario y Pruebas *(obligatorio)*
 
 ### Historia de Usuario 1 - Autenticación Exitosa (Prioridad: P1)

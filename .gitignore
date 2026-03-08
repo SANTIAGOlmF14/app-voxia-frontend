@@ -44,3 +44,7 @@ next-env.d.ts
 .specify/
 .windsurf/
 docs/requirements/
+
+# IDE and editor
+.idea/
+.claude/

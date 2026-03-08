@@ -10,9 +10,10 @@ import { motion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { Logo } from '@/components/shared/Logo'
 import { loginSchema, type LoginFormData } from '@/lib/validations'
 import { useAuthStore } from '@/stores/authStore'
-import api from '@/services/api'
+import { login } from '@/services/authService'
 
 /**
  * Componente LoginForm
@@ -67,14 +68,11 @@ export function LoginForm() {
     setIsSubmitting(true)
 
     try {
-      const response = await api.post('/api/auth/login', {
-        username: data.username,
-        password: data.password
-      })
+      const response = await login(data.username, data.password)
 
       // Almacenar access token y datos de usuario
-      setAccessToken(response.data.access_token)
-      setUser(response.data.user)
+      setAccessToken(response.access_token)
+      setUser(response.user)
 
       // Animación de salida antes de redireccionar
       setIsExiting(true)
@@ -146,15 +144,16 @@ export function LoginForm() {
 
   return (
     <motion.div
-      className="w-full max-w-md rounded-lg bg-white p-8 shadow-lg"
+      className="w-full max-w-md rounded-2xl bg-white p-8 shadow-sm"
       initial={prefersReducedMotion ? {} : { opacity: 0, y: 20 }}
       animate={prefersReducedMotion ? {} : isExiting ? { opacity: 0, scale: 0.95 } : { opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: 'easeOut' }}
     >
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+      <Logo />
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         {/* Campo Username */}
-        <div className="space-y-2">
-          <Label htmlFor="username">Nombre de usuario</Label>
+        <div className="space-y-1.5">
+          <Label htmlFor="username" className="text-sm text-gray-700">Ingresa tu nombre de usuario</Label>
           <Input
             id="username"
             type="text"
@@ -171,8 +170,8 @@ export function LoginForm() {
         </div>
 
         {/* Campo Password */}
-        <div className="space-y-2">
-          <Label htmlFor="password">Contraseña</Label>
+        <div className="space-y-1.5">
+          <Label htmlFor="password" className="text-sm text-gray-700">Contraseña</Label>
           <div className="relative">
             <Input
               id="password"
@@ -225,6 +224,11 @@ export function LoginForm() {
           </Button>
         </motion.div>
       </form>
+
+      {/* Nota de acceso restringido */}
+      <p className="mt-6 text-center text-xs text-gray-400">
+        El acceso está restringido. Contacta al administrador para obtener tus credenciales.
+      </p>
     </motion.div>
   )
 }
